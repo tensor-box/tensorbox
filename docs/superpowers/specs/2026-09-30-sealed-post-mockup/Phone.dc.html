@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TaoBox home, phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F4EEE3;font-family:'Geist',system-ui,sans-serif;color:#1E2233}
+a{color:#1F3A93}a:hover{color:#16296B}
+</style>
+</helmet>
+<div style="width: 390px; height: 2040px; box-sizing: border-box; background: #F4EEE3; color: #1E2233; font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="height: 64px; box-sizing: border-box; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(30,34,51,0.14)">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1E2233">
+<svg width="34" height="34" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" fill="{{wax}}" stroke="{{wax}}" stroke-width="4" stroke-dasharray="3 2.4" stroke-linecap="round"/><circle cx="21" cy="21" r="12.5" fill="none" stroke="#F4EEE3" stroke-opacity="0.4" stroke-width="1"/><text x="21" y="28.5" text-anchor="middle" font-family="Instrument Serif, serif" font-size="22" fill="#F4EEE3">τ</text></svg>
+<span style="font-family: 'Instrument Serif', serif; font-size: 27px">TaoBox</span>
+</a>
+<div style="display: flex; align-items: center; gap: 14px; font-size: 14px">
+<a href="#" style="color: #4E5263; text-decoration: none">My drops</a>
+<button type="button" style="font: inherit; font-size: 14px; font-weight: 500; padding: 9px 14px; border: 1.5px solid #1E2233; border-radius: 6px; background: transparent; color: #1E2233">Sign in</button>
+</div>
+</header>
+
+<section style="padding: 48px 20px 36px; display: flex; flex-direction: column; align-items: center; text-align: center; background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(31,58,147,0.08) 31px 32px)">
+<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #62667A">Encrypted in your browser</p>
+<h1 style="margin: 18px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 60px; line-height: 0.95; letter-spacing: -0.02em">Send files <span style="position: relative; display: inline-block; font-style: italic; color: {{wax}}">only<svg style="position: absolute; left: -6%; bottom: -10px; width: 112%; height: 16px" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 52 5, 124 3, 196 10" fill="none" stroke="{{wax}}" stroke-width="3.2" stroke-linecap="round"/><path d="M26 20 C 84 13, 142 13, 184 17" fill="none" stroke="{{wax}}" stroke-width="2" stroke-linecap="round"/></svg></span> your recipient can open.</h1>
+<p style="margin: 28px 0 0; font-size: 17px; line-height: 1.55; color: #4E5263">Your browser encrypts the file before it leaves this tab. TaoBox stores only the sealed bytes, on Bittensor, and the key lives in the link you send.</p>
+<ul style="margin: 26px 0 0; padding: 0; list-style: none; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<li style="padding: 3px; border: 1.5px dashed rgba(30,34,51,0.35); background: #FBF8F1"><span style="display: block; padding: 7px 11px; border: 1px solid rgba(30,34,51,0.16); font-family: 'Geist Mono', monospace; font-size: 12px; color: {{wax}}">Free for now</span></li>
+<li style="padding: 3px; border: 1.5px dashed rgba(30,34,51,0.35); background: #FBF8F1"><span style="display: block; padding: 7px 11px; border: 1px solid rgba(30,34,51,0.16); font-family: 'Geist Mono', monospace; font-size: 12px">Up to 2 GB per drop</span></li>
+<li style="padding: 3px; border: 1.5px dashed rgba(30,34,51,0.35); background: #FBF8F1"><span style="display: block; padding: 7px 11px; border: 1px solid rgba(30,34,51,0.16); font-family: 'Geist Mono', monospace; font-size: 12px">Kept for 1, 3 or 7 days</span></li>
+<li style="padding: 3px; border: 1.5px dashed rgba(30,34,51,0.35); background: #FBF8F1"><span style="display: block; padding: 7px 11px; border: 1px solid rgba(30,34,51,0.16); font-family: 'Geist Mono', monospace; font-size: 12px; color: #1F3A93">AES-256-GCM</span></li>
+</ul>
+</section>
+
+<section style="padding: 0 16px 48px">
+<div style="padding: 7px; border-radius: 14px; background: repeating-linear-gradient(135deg, {{wax}} 0 12px, #FBF8F1 12px 18px, #1F3A93 18px 30px, #FBF8F1 30px 36px); box-shadow: 0 30px 50px -34px rgba(30,34,51,0.5)">
+<div style="background: #FBF8F1; border-radius: 8px">
+<div style="height: 220px; border-bottom: 1.5px dashed rgba(30,34,51,0.18); display: flex; align-items: center; justify-content: center; background-image: radial-gradient(rgba(30,34,51,0.12) 1px, transparent 1px); background-size: 16px 16px">
+<svg width="330" height="210" viewBox="0 0 460 300" aria-hidden="true">
+<path d="M20 44 Q 118 -4 204 112" fill="none" stroke="#1F3A93" stroke-width="1.6" stroke-dasharray="3 6" stroke-linecap="round"/>
+<path d="M448 150 Q 372 44 262 114" fill="none" stroke="#1F3A93" stroke-width="1.6" stroke-dasharray="3 6" stroke-linecap="round"/>
+<text x="14" y="38" font-family="Geist Mono, monospace" font-size="18" fill="#1F3A93">7F</text>
+<text x="398" y="98" font-family="Geist Mono, monospace" font-size="18" fill="#1F3A93" fill-opacity="0.8">E4</text>
+<path d="M70 120 L230 30 L390 120 Z" fill="#EFE7D8" stroke="#1E2233" stroke-width="2" stroke-linejoin="round"/>
+<rect x="70" y="120" width="320" height="160" rx="4" fill="#F7F1E6" stroke="#1E2233" stroke-width="2"/>
+<path d="M70 120 L212 204 M390 120 L248 204" fill="none" stroke="#1E2233" stroke-opacity="0.3" stroke-width="1.6"/>
+<path d="M70 280 L230 184 L390 280 Z" fill="#FBF8F1" stroke="#1E2233" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(414,254) rotate(-14)"><circle r="22" fill="{{wax}}" stroke="{{wax}}" stroke-width="5" stroke-dasharray="3.2 2.6" stroke-linecap="round"/><text y="9" text-anchor="middle" font-family="Instrument Serif, serif" font-size="27" fill="#F4EEE3">τ</text></g>
+</svg>
+</div>
+<div style="padding: 24px 20px 26px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.04">Drop a file into the envelope</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4E5263">Up to 2 GB. It’s encrypted before it leaves this tab.</p>
+<button type="button" style="margin-top: 8px; font: inherit; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 20px; border: 0; border-radius: 7px; background: #1E2233; color: #FBF8F1; box-shadow: 0 4px 0 #0B0D16"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Choose a file</button>
+</div>
+</div>
+</div>
+</section>
+
+<section style="border-top: 1px solid rgba(30,34,51,0.14); border-bottom: 1px solid rgba(30,34,51,0.14); padding: 16px 20px; background: #EFE7D8; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #4E5263">What the storage network sees</p>
+<div style="position: relative; height: 36px; overflow: hidden">
+<svg width="100%" height="36" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0"><path d="M0 9 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M0 27 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#1E2233" stroke-opacity="0.2" stroke-width="1.2"/></svg>
+<p style="position: absolute; left: 0; top: 0; bottom: 0; margin: 0; display: flex; align-items: center; font-family: 'Geist Mono', monospace; font-size: 13px; color: #1F3A93; white-space: nowrap">3F A9 0C 7E 11 D4 58 E2 90 1B C7 4A 66</p>
+</div>
+</section>
+
+<section style="padding: 56px 20px 24px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 46px; line-height: 1">How a drop works</h2>
+<ol style="margin: 30px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+<li style="background: #FBF8F1; border: 1px solid rgba(30,34,51,0.14); border-radius: 10px; padding: 18px; box-shadow: 0 20px 40px -30px rgba(30,34,51,0.5)">
+<div style="height: 168px; border-radius: 6px; background: #F4EEE3; border: 1px solid rgba(30,34,51,0.1); display: flex; align-items: center; justify-content: center">
+<svg width="300" height="168" viewBox="0 0 320 180" aria-hidden="true">
+<path d="M34 34h60l20 20v96H34z M94 34v20h20" fill="#FBF8F1" stroke="#1E2233" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M48 70h48 M48 84h52 M48 98h40 M48 112h50 M48 126h36" stroke="#1E2233" stroke-opacity="0.3" stroke-width="1.2"/>
+<path d="M126 92 H170" stroke="#1E2233" stroke-width="1.4" stroke-dasharray="4 5"/>
+<g transform="translate(186,34)"><rect width="52" height="48" rx="3" fill="#FBF8F1" stroke="#1E2233" stroke-width="1.3"/><text x="8" y="30" font-family="Geist Mono, monospace" font-size="11" fill="#4E5263">8 MB</text><circle cx="44" cy="40" r="8" fill="{{wax}}"/></g>
+<g transform="translate(250,34)"><rect width="52" height="48" rx="3" fill="#FBF8F1" stroke="#1E2233" stroke-width="1.3"/><text x="8" y="30" font-family="Geist Mono, monospace" font-size="11" fill="#4E5263">8 MB</text><circle cx="44" cy="40" r="8" fill="{{wax}}"/></g>
+<g transform="translate(186,98)"><rect width="52" height="48" rx="3" fill="#FBF8F1" stroke="#1E2233" stroke-width="1.3"/><text x="8" y="30" font-family="Geist Mono, monospace" font-size="11" fill="#4E5263">8 MB</text><circle cx="44" cy="40" r="8" fill="{{wax}}"/></g>
+<g transform="translate(250,98)"><rect width="52" height="48" rx="3" fill="#FBF8F1" stroke="#1E2233" stroke-opacity="0.5" stroke-width="1.3" stroke-dasharray="4 3"/><text x="8" y="30" font-family="Geist Mono, monospace" font-size="11" fill="#62667A">3 MB</text></g>
+</svg>
+</div>
+<p style="margin: 18px 0 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 21px; color: {{wax}}">No. 1</p>
+<h3 style="margin: 6px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 30px; line-height: 1.05">Encrypted in your browser</h3>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #4E5263">Your file is cut into 8 MB pieces, and each piece is sealed with AES-256-GCM before it leaves this tab. Its name and type are sealed too.</p>
+</li>
+<li style="background: #FBF8F1; border: 1px solid rgba(30,34,51,0.14); border-radius: 10px; padding: 18px; box-shadow: 0 20px 40px -30px rgba(30,34,51,0.5)">
+<p style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 21px; color: {{wax}}">No. 2</p>
+<h3 style="margin: 6px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 30px; line-height: 1.05">Stored on Bittensor</h3>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #4E5263">Only the sealed pieces are uploaded, straight to Hippius, the storage network on Bittensor subnet 75. TaoBox’s own server never handles the file.</p>
+</li>
+</ol>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wax":{"editor":"color","default":"#A8261E","options":["#A8261E","#8E1B2B","#B84A2E"]},"$preview":{"width":390,"height":2040}}'>
+class Component extends DCLogic {
+renderVals() {
+return { wax: this.props.wax ?? '#A8261E' };
+}
+}
+</script>
+</body>
+</html>
