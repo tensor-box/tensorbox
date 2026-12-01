@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+/* "Sealed post": warm paper, ink, a wax seal and airmail stripes. The file goes into an envelope and gets sealed;
+   the link is its postage label, with the key part in wax red. */
+@theme {
+  --color-paper: #f4eee3;
+  --color-paper-2: #fbf8f1;
+  --color-paper-3: #efe7d8;
+  --color-line: rgb(30 34 51 / 0.14);
+  --color-line-bright: rgb(30 34 51 / 0.3);
+  --color-ink: #1e2233;
+  --color-ink-2: #4e5263;
+  --color-ink-3: #62667a;
+  --color-wax: #a8261e;
+  --color-post: #1f3a93;
+  --color-ok: #2e6b45;
+  --color-danger: #af3a0b;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  /* Deep links land below the sticky header. */
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-wax);
+  color: var(--color-paper-2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-post);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The main button sits on an ink ledge and sinks into it when pressed, like a stamp. */
+  .press {
+    box-shadow: 0 4px 0 color-mix(in oklab, var(--color-ink) 55%, black);
+    transition:
+      transform 80ms ease,
+      box-shadow 80ms ease;
+  }
+  .press:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--color-ink) 55%, black);
+  }
+
+  /* Paper on a desk: a soft ink shadow. */
+  .paper-shadow {
+    box-shadow: 0 30px 60px -36px color-mix(in oklab, var(--color-ink) 45%, transparent);
+  }
+
+  /* Cards rise like a sheet of paper under a mouse. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lift {
+      transition:
+        transform 200ms ease,
+        box-shadow 200ms ease;
+    }
+    .lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 36px 60px -32px color-mix(in oklab, var(--color-ink) 50%, transparent);
+    }
+  }
+
+  /* A postage stamp: a perforated edge around a framed label (its child). For a radio choice, put
+     <input class="sr-only"> right before it. */
+  .stamp {
+    display: block;
+    padding: 3px;
+    border: 1.5px dashed var(--color-line-bright);
+    background: var(--color-paper-2);
+  }
+  .stamp > * {
+    display: block;
+    border: 1px solid var(--color-line);
+  }
+  :checked + .stamp,
+  :checked + .stamp > * {
+    border-color: var(--color-wax);
+  }
+  :checked + .stamp > * {
+    background: var(--color-wax);
+    color: var(--color-paper-2);
+  }
+  :focus-visible + .stamp {
+    outline: 2px solid var(--color-post);
+    outline-offset: 2px;
+  }
+
+  /* Airmail frame: red and blue stripes around a card. They march only while data moves (.airmail-march). */
+  .airmail {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 8px;
+    border-radius: 16px;
+  }
+  .airmail::before {
+    content: "";
+    position: absolute;
+    inset: -80px;
+    z-index: -1;
+    background: repeating-linear-gradient(
+      135deg,
+      var(--color-wax) 0 16px,
+      var(--color-paper-2) 16px 24px,
+      var(--color-post) 24px 40px,
+      var(--color-paper-2) 40px 48px
+    );
+  }
+  .airmail-march::before {
+    animation: march 900ms linear infinite;
+  }
+
+  /* The same stripes, small, for progress bars. */
+  .stripes {
+    background: repeating-linear-gradient(
+      135deg,
+      var(--color-wax) 0 8px,
+      var(--color-paper-2) 8px 11px,
+      var(--color-post) 11px 19px,
+      var(--color-paper-2) 19px 22px
+    );
+  }
+
+  /* The headline's ink underline draws itself once; each path has pathLength="1". */
+  .ink-draw path {
+    stroke-dasharray: 1;
+    animation: ink-draw 900ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both;
+  }
+  .ink-draw path + path {
+    animation-delay: 600ms;
+  }
+
+  /* The postmark band's bytes: two copies, so it loops without a seam. */
+  .ticker {
+    display: flex;
+    width: max-content;
+    animation: ticker 80s linear infinite;
+  }
+
+  /* How a drop works: each card's picture plays while on screen (Steps sets data-play). Their plain styles
+     are the still picture shown under reduced motion. */
+  .art-seal {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: art-seal 3.2s ease-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .art-travel {
+    animation: art-travel 2.4s ease-in infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .art-node {
+    animation: art-node 2.4s infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .art-lift {
+    transform: translateY(-9px);
+    opacity: 0.6;
+    animation: art-lift 4s ease-in-out infinite;
+  }
+  .art-key {
+    transform-box: fill-box;
+    transform-origin: 20% 50%;
+    animation: art-key 4s ease-in-out infinite;
+  }
+  /* After the .art-* rules: their animation shorthands would reset the play state. */
+  .step-art * {
+    animation-play-state: paused;
+  }
+  [data-play="true"] .step-art * {
+    animation-play-state: running;
+  }
+}
+
+/* 48px stripes at 135deg repeat every 48 × √2 px along x. */
+@keyframes march {
+  to {
+    transform: translateX(67.88px);
+  }
+}
+@keyframes ink-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes art-seal {
+  0%,
+  8% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  24%,
+  86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes art-travel {
+  from {
+    stroke-dashoffset: 6;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes art-node {
+  0%,
+  85%,
+  100% {
+    fill: var(--color-paper-2);
+  }
+  92% {
+    fill: var(--color-wax);
+  }
+}
+@keyframes art-lift {
+  0%,
+  20%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  40%,
+  80% {
+    transform: translateY(-9px);
+    opacity: 0.6;
+  }
+}
+@keyframes art-key {
+  0%,
+  30%,
+  65%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: rotate(-10deg);
+  }
+  55% {
+    transform: rotate(6deg);
+  }
+}
+
+/* Answers slide open where the browser can animate to an auto height. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    overflow-clip-margin: 4px; /* keeps focus rings inside an answer whole */
+    transition:
+      block-size 0.35s ease,
+      content-visibility 0.35s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Without JavaScript, Reveal can't fade sections in, so show them. */
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .airmail-march::before,
+  .ticker,
+  .step-art *,
+  .ink-draw path {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  details::details-content {
+    transition: none !important;
+  }
+}
